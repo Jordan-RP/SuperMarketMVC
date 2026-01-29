@@ -11,9 +11,18 @@
 
     <h2 class="mb-3">Invoice</h2>
 
-    <% if (typeof orderId !== "undefined") { %>
-        <p><strong>Order ID:</strong> <%= orderId %></p>
+
+    <% if (payment) { %>
+        <div class="alert alert-success">
+            <strong>Payment Successful!</strong><br>
+            <strong>PayPal Order ID:</strong> <%= payment.id %><br>
+            <strong>Status:</strong> <%= payment.status %><br>
+            <% if (payment.payer) { %>
+                <strong>Payer:</strong> <%= payment.payer.name.given_name %> <%= payment.payer.name.surname %> (<%= payment.payer.email_address %>)<br>
+            <% } %>
+        </div>
     <% } %>
+
 
     <p><strong>Customer:</strong> <%= user.username %></p>
     <p><strong>Email:</strong> <%= user.email %></p>

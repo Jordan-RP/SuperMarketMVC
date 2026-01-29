@@ -22,7 +22,7 @@ const CartController = {
 
   viewCart(req, res) {
     const cart = req.session.cart || [];
-    return res.render('cart', { cart, user: req.session.user });
+    return res.render('cart', { cart, user: req.session.user, PAYPAL_CLIENT_ID: process.env.PAYPAL_CLIENT_ID });
   },
 
   update(req, res) {
@@ -52,7 +52,12 @@ const CartController = {
     }
     let total = 0;
     cart.forEach(item => total += item.price * item.quantity);
-    return res.render('invoice', { cart, user: req.session.user, total });
+    return res.render('checkout', {
+      cart,
+      user: req.session.user,
+      total,
+      PAYPAL_CLIENT_ID: process.env.PAYPAL_CLIENT_ID
+    });
   },
 
   confirmCheckout(req, res) {
